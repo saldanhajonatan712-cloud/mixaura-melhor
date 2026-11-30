@@ -23,6 +23,8 @@ juce_add_plugin(MixAura
   EDITOR_WANTS_KEYBOARD_FOCUS FALSE
   COPY_PLUGIN_AFTER_BUILD TRUE)
 
+juce_generate_juce_header(MixAura)
+
 juce_add_binary_data(MixAuraAssets
   SOURCES
     public/mix-aura-art.jpeg
