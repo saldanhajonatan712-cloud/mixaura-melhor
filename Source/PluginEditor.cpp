@@ -44,16 +44,16 @@ MixAuraAudioProcessorEditor::MixAuraAudioProcessorEditor(MixAuraAudioProcessor& 
     : AudioProcessorEditor(&p), processor(p)
 {
     setLookAndFeel(&lookAndFeel);
-    artImage = juce::ImageCache::getFromMemory(MixAuraAssets::mix_aura_art_jpeg,
-                                                MixAuraAssets::mix_aura_art_jpegSize);
+    artImage = juce::ImageCache::getFromMemory(MixAuraAssets::mixauraart_jpeg,
+                                                MixAuraAssets::mixauraart_jpegSize);
     footerImage = juce::ImageCache::getFromMemory(MixAuraAssets::footer_jpg,
                                                    MixAuraAssets::footer_jpgSize);
-    knobFace = juce::ImageCache::getFromMemory(MixAuraAssets::knob_face_png,
-                                                MixAuraAssets::knob_face_pngSize);
-    cleanImage = juce::ImageCache::getFromMemory(MixAuraAssets::btn_clean_jpg,
-                                                  MixAuraAssets::btn_clean_jpgSize);
-    magicImage = juce::ImageCache::getFromMemory(MixAuraAssets::btn_magica_jpg,
-                                                  MixAuraAssets::btn_magica_jpgSize);
+    knobFace = juce::ImageCache::getFromMemory(MixAuraAssets::knobface_png,
+                                                MixAuraAssets::knobface_pngSize);
+    cleanImage = juce::ImageCache::getFromMemory(MixAuraAssets::btnclean_jpg,
+                                                  MixAuraAssets::btnclean_jpgSize);
+    magicImage = juce::ImageCache::getFromMemory(MixAuraAssets::btnmagica_jpg,
+                                                  MixAuraAssets::btnmagica_jpgSize);
 
     setOpaque(true);
     setSize(1440, 820);
