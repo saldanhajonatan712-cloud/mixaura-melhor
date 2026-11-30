@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 40 30% 92%;
+    --muted: 20 10% 14%;
+    --muted-foreground: 35 15% 60%;
+    --popover: 20 15% 6%;
+    --popover-foreground: 40 30% 92%;
+    --border: 35 40% 22%;
+    --input: 35 40% 22%;
+    --card: 20 15% 6%;
+    --card-foreground: 40 30% 92%;
+    --primary: 40 95% 55%;
+    --primary-foreground: 20 30% 6%;
+    --secondary: 15 60% 18%;
+    --secondary-foreground: 40 30% 92%;
+    --accent: 18 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 40 95% 55%;
+    --radius: 0.6rem;
+    --chart-1: 40 95% 55%;
+    --chart-2: 25 95% 52%;
+    --chart-3: 8 90% 50%;
+    --chart-4: 50 100% 70%;
+    --chart-5: 0 70% 40%;
+    --font-sans: 'Rajdhani', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 44%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 74% 46%;
+    --destructive-foreground: 210 40% 98%;
+    --ring: 215.4 16.3% 44%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+    --font-mono: 'Courier New', monospace;
+    --shadow-x: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 2px;
+    --shadow-spread: 0px;
+    --shadow-opacity: 0.05;
+    --shadow-color: #000000;
+    --shadow-rgb: 0 0 0;
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-sm: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-md: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-lg: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
+  }
+
+  .dark {
+    --background: 0 0% 3%;
+    --foreground: 40 30% 92%;
+    --muted: 20 10% 14%;
+    --muted-foreground: 35 15% 60%;
+    --popover: 20 15% 6%;
+    --popover-foreground: 40 30% 92%;
+    --border: 35 40% 22%;
+    --input: 35 40% 22%;
+    --card: 20 15% 6%;
+    --card-foreground: 40 30% 92%;
+    --primary: 40 95% 55%;
+    --primary-foreground: 20 30% 6%;
+    --secondary: 15 60% 18%;
+    --secondary-foreground: 40 30% 92%;
+    --accent: 18 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 40 95% 55%;
+    --radius: 0.6rem;
+    --chart-1: 40 95% 55%;
+    --chart-2: 25 95% 52%;
+    --chart-3: 8 90% 50%;
+    --chart-4: 50 100% 70%;
+    --chart-5: 0 70% 40%;
+    --font-sans: 'Rajdhani', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 60%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    /* Light red with dark text: this token is also used as text on the dark
+       background, and no colour reaches 4.5:1 both there and under near-white. */
+    --destructive: 0 84% 67%;
+    --destructive-foreground: 0 63% 10%;
+    --ring: 215.4 16.3% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+body { font-family: var(--font-sans); }
+.font-display { font-family: 'Cinzel', serif; }
+.font-script { font-family: 'Great Vibes', cursive; }
+.gold-text {
+  background: linear-gradient(180deg, #fff6c8 0%, #ffd56a 30%, #c8901e 55%, #fff0b0 70%, #a8700e 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #3a2000) drop-shadow(0 0 14px rgba(255,150,30,0.45));
+}
+.frame {
+  border: 2px solid hsl(40 70% 40%);
+  box-shadow: 0 0 0 1px #000, 0 0 40px rgba(255,90,0,0.35), inset 0 0 30px rgba(255,120,0,0.15);
+  background: linear-gradient(180deg, #0b0705, #050303);
+}
+.carbon {
+  background-color: #0a0807;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 6px 6px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.9), 0 0 20px rgba(255,80,0,0.12);
+}
+@keyframes magicPulse { 0%,100% { box-shadow: 0 0 20px rgba(255,170,30,0.6), 0 0 50px rgba(255,90,0,0.4); } 50% { box-shadow: 0 0 35px rgba(255,210,80,0.9), 0 0 80px rgba(255,90,0,0.7); } }
+.magic-on { animation: magicPulse 1.6s ease-in-out infinite; }
+
+:root, .dark {
+    --background: 0 0% 3%;
+    --foreground: 40 30% 92%;
+    --muted: 20 10% 14%;
+    --muted-foreground: 35 15% 60%;
+    --popover: 20 15% 6%;
+    --popover-foreground: 40 30% 92%;
+    --border: 35 40% 22%;
+    --input: 35 40% 22%;
+    --card: 20 15% 6%;
+    --card-foreground: 40 30% 92%;
+    --primary: 40 95% 55%;
+    --primary-foreground: 20 30% 6%;
+    --secondary: 15 60% 18%;
+    --secondary-foreground: 40 30% 92%;
+    --accent: 18 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 40 95% 55%;
+    --radius: 0.6rem;
+    --chart-1: 40 95% 55%;
+    --chart-2: 25 95% 52%;
+    --chart-3: 8 90% 50%;
+    --chart-4: 50 100% 70%;
+    --chart-5: 0 70% 40%;
+    --font-sans: 'Rajdhani', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+.metal-btn {
+  background: linear-gradient(180deg, #34302b 0%, #1a1714 45%, #0b0a08 55%, #15120f 100%);
+  border: 1.5px solid #b8862e; border-radius: 8px; color: hsl(var(--foreground));
+  box-shadow: inset 0 1px 0 rgba(255,236,190,0.35), inset 0 -2px 3px rgba(0,0,0,0.8), 0 3px 0 #2a1d08, 0 5px 10px rgba(0,0,0,0.7);
+  transition: filter .15s, transform .08s, box-shadow .08s;
+}
+.metal-btn:hover { filter: brightness(1.2); }
+.metal-btn:active, .metal-btn[aria-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.9), inset 0 0 8px rgba(255,170,40,0.25), 0 1px 0 #2a1d08;
+}
+.metal-btn[aria-pressed="true"] { border-color: #ffd36a; color: #ffe39a; }
+.magica-btn { transition: transform .08s, box-shadow .08s; box-shadow: inset 0 1px 0 rgba(255,220,160,.5), 0 4px 0 #3a0802, 0 8px 18px rgba(0,0,0,.7); }
+.magica-btn:active { transform: translateY(3px); box-shadow: inset 0 3px 6px rgba(0,0,0,.6), 0 1px 0 #3a0802; }
+/* Knob body: brushed metal (conic) + top-lit shading */
+.knob-metal {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%),
+    repeating-conic-gradient(from 0deg, #3c3c3c 0deg 2deg, #2a2a2a 2deg 4deg, #464646 4deg 5deg),
+    conic-gradient(from 210deg, #1c1c1c, #8a8a8a 60deg, #262626 130deg, #6e6e6e 210deg, #1a1a1a 290deg, #1c1c1c);
+  background-blend-mode: screen, overlay, normal;
+  box-shadow: inset 0 2px 1px rgba(255,255,255,0.35), inset 0 -3px 4px rgba(0,0,0,0.85), 0 4px 6px rgba(0,0,0,0.9), 0 0 0 2px #0a0806;
+}
+.metal-field { background: #0a0806; border: 1.5px solid #8a6420; border-radius: 8px; }
+.gold-frame {
+  background: linear-gradient(180deg, #0e0b08, #050403);
+  border: 2px solid #9a7020;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 18px rgba(255,140,0,0.12), 0 0 10px rgba(255,120,0,0.18);
+}
+.fire-frame {
+  background: #050302;
+  border: 2px solid #c8781a;
+  box-shadow: 0 0 18px rgba(255,90,0,0.55), inset 0 0 30px rgba(255,80,0,0.25);
+}
+.magic-bezel {
+  background: radial-gradient(circle, #1a0a04 55%, #d23a08 70%, #ffb33a 78%, #5a2a04 86%, transparent 88%);
+}
+.magica-btn {
+  color: #fff3c0;
+  background: linear-gradient(180deg, #e0400c 0%, #8a1404 60%, #4a0802 100%);
+  border: 3px solid #ffb04a;
+  text-shadow: 0 2px 2px #000;
+}
+.clean-btn {
+  color: #fff;
+  background: linear-gradient(180deg, #3a3a3a 0%, #121212 60%, #000 100%);
+  border: 3px solid #c8c8c8;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 0 10px rgba(255,255,255,0.15);
+}
+@keyframes breathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.012) translateY(-0.6%); } }
+.dragon-breathe { animation: breathe 3.6s ease-in-out infinite; transform-origin: 60% 80%; }
+@keyframes eyeGlow { 0%,100% { opacity: .55; } 50% { opacity: 1; } 92% { opacity: .9; } 94% { opacity: 0; } 96% { opacity: .9; } }
+.eye-glow { background: radial-gradient(circle, rgba(255,240,150,0.95), rgba(255,80,0,0.4) 50%, transparent 70%); mix-blend-mode: screen; animation: eyeGlow 4.2s ease-in-out infinite; }
+
+.photo-btn { background-size: 100% 100%; box-shadow: 0 6px 14px rgba(0,0,0,0.8); }
+.photo-btn:active { transform: translateY(1px) scale(0.99); }
+.carbon {
+  background-color: #070605;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255,120,20,0.10), transparent 60%),
+    radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.4px),
+    radial-gradient(rgba(0,0,0,0.9) 1px, transparent 1.4px);
+  background-size: 100% 100%, 5px 5px, 5px 5px;
+  background-position: 0 0, 0 0, 2.5px 2.5px;
+  box-shadow: inset 0 0 0 1px #000, inset 0 10px 30px rgba(0,0,0,0.95), inset 0 -2px 12px rgba(255,90,0,0.18), 0 0 14px rgba(255,90,0,0.25);
+}
+.gold-frame {
+  border-image: linear-gradient(180deg, #f6d27a, #8a5a14 40%, #3a2406 60%, #d9a23a) 1;
+  border-width: 2px; border-style: solid; border-radius: 0;
+}
+.frame { border: 3px solid transparent; background: linear-gradient(#070504,#070504) padding-box, linear-gradient(180deg,#f6d27a,#8a5a14 30%,#2a1804 55%,#ff6a10 85%,#f6d27a) border-box; }

@@ -1,0 +1,77 @@
+name: Build MIX AURA VST3 Windows x64
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure JUCE/CMake x64
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        shell: pwsh
+        run: cmake --build build --config Release --parallel
+
+      - name: Run DSP tests
+        shell: pwsh
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Locate and validate VST3
+        shell: pwsh
+        run: |
+          $vst3 = Get-ChildItem -Path build -Filter "MIX AURA.vst3" -Recurse -Directory |
+            Where-Object { $_.FullName -match 'VST3' -or $_.FullName -match 'Release' } |
+            Select-Object -First 1
+          if (-not $vst3) {
+            $vst3 = Get-ChildItem -Path . -Filter "MIX AURA.vst3" -Recurse -Directory | Select-Object -First 1
+          }
+          if (-not $vst3) { throw "MIX AURA.vst3 not found after build" }
+
+          $dll = Get-ChildItem -Path $vst3.FullName -Filter "*.vst3" -Recurse -File | Where-Object { $_.Name -notlike "*Tests*" } | Select-Object -First 1
+          if (-not $dll) { $dll = Get-ChildItem -Path $vst3.FullName -Filter "*.dll" -Recurse -File | Select-Object -First 1 }
+          if (-not $dll) { throw "VST3 module binary not found" }
+
+          $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find "VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
+          if (-not $dumpbin) { throw "dumpbin not found" }
+          $headers = & $dumpbin /headers $dll.FullName
+          $headersText = $headers -join "`n"
+          if ($headersText -notmatch "machine \(x64\)") { throw "Binary is not PE x64" }
+          $exports = & $dumpbin /exports $dll.FullName
+          $exportsText = $exports -join "`n"
+          if ($exportsText -notmatch "GetPluginFactory") { throw "GetPluginFactory export missing" }
+
+          New-Item -ItemType Directory -Force "dist" | Out-Null
+          Copy-Item -Recurse -Force $vst3.FullName "dist/MIX AURA.vst3"
+          python scripts/create_release_package.py
+
+          $sha = (Get-FileHash "dist/MIX AURA.zip" -Algorithm SHA256).Hash
+          $shaVst3 = (Get-FileHash $dll.FullName -Algorithm SHA256).Hash
+          $dll.Length | Out-File "dist/VST3_MODULE_SIZE.txt"
+          $shaVst3 | Out-File "dist/VST3_MODULE_SHA256.txt"
+          $sha | Out-File "dist/MIX_AURA_ZIP_SHA256.txt"
+          $headersText | Out-File "dist/PE_HEADERS.txt"
+          $exportsText | Out-File "dist/EXPORTS.txt"
+
+      - name: Upload MIX AURA release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIX-AURA-Windows-x64-VST3
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            dist/MIX AURA.vst3
+            dist/MIX AURA.zip
+            dist/PE_HEADERS.txt
+            dist/EXPORTS.txt
+            dist/VST3_MODULE_SIZE.txt
+            dist/VST3_MODULE_SHA256.txt
+            dist/MIX_AURA_ZIP_SHA256.txt
